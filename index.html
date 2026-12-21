@@ -776,7 +776,7 @@ footer.site p{color:var(--night-soft);font-size:13px;margin:6px 0}
 <div class="sec-head" style="margin-bottom:18px"><span class="label">Sign Up</span><h2>立<span class="glyph-fix">即</span>報名</h2><p>填好表單按下送出，報名資料與匯款回報就會自動寫入老師的報名表，老師也會收到新報名通知；核對後會以 LINE 或 E-mail 回覆確認收款與上課時間。</p></div>
 <div class="info-list">
 <div class="info-item"><div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>回覆時間</b><p>送出後 1–2 個工作天內回覆，若較急可先在備註欄註明。</p></div></div>
-<div class="info-item"><div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6C19 16.4 12 21 12 21z"/></svg></div><div><b>上課方式</b><p>實體教室 / 線上視訊皆可，表單裡可以先選你偏好的方式。</p></div></div>
+<div class="info-item"><div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6C19 16.4 12 21 12 21z"/></svg></div><div><b>上課方式</b><p>團體班為實體教室上課；體驗課與一對一課程可選擇實體教室或線上視訊。</p></div></div>
 <div class="info-item"><div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><div><b>先體驗，再決定</b><p>不確定適不適合？先選體驗課就好，沒有任何綁約壓力。</p></div></div>
 </div>
 
@@ -825,7 +825,7 @@ footer.site p{color:var(--night-soft);font-size:13px;margin:6px 0}
 <div class="field"><label for="fLevel">目前程度</label>
 <select id="fLevel"><option>完全零基礎</option><option>會唱一點，想更穩定</option><option>有表演 / 比賽經驗</option><option>學過其他樂器或聲樂</option></select></div>
 <div class="field"><label for="fMode">上課方式</label>
-<select id="fMode"><option>實體教室</option><option>線上視訊</option><option>都可以，看老師安排</option></select></div>
+<select id="fMode"><option>實體教室</option><option>線上視訊</option></select><p id="modeHint" style="font-size:13px;color:var(--muted);margin:6px 0 0"></p></div>
 </div>
 <div class="field"><label for="fTime">希望上課時段（可複選描述）</label><input id="fTime" type="text" placeholder="例如：平日晚上、週六下午"></div>
 <fieldset class="pay-box">
@@ -914,17 +914,27 @@ selectedPlanCourse=opt.getAttribute('data-course')||'';
 selectedPlan=opt.getAttribute('data-single')?'體驗課 NT$800 / 30 分鐘':(opt.getAttribute('data-term')?opt.getAttribute('data-name')+'，'+opt.getAttribute('data-term')+'，整期總價 '+fmt(price):opt.getAttribute('data-name')+'，預計 '+count+' 堂，試算總額 '+fmt(price*count));
 var radios=document.querySelectorAll('input[name="course"]');
 radios.forEach(function(r){ if(r.value===selectedPlanCourse) r.checked=true;});
-showToast('已幫你選好「'+selectedPlanCourse+'」，填完資料就能送出');
+if(window.syncMode)syncMode();showToast('已幫你選好「'+selectedPlanCourse+'」，填完資料就能送出');
 });
 function pickCourse(val){
 var radios=document.querySelectorAll('input[name="course"]');
 radios.forEach(function(r){ if(r.value===val) r.checked=true;});
 document.getElementById('signup').scrollIntoView({behavior:'smooth'});
-showToast('已幫你選好「'+val+'」，填完資料就能送出');
+if(window.syncMode)syncMode();showToast('已幫你選好「'+val+'」，填完資料就能送出');
 }
 document.querySelectorAll('[data-pick]').forEach(function(btn){
 btn.addEventListener('click',function(){ pickCourse(btn.getAttribute('data-pick'));});
 });
+function syncMode(){
+var checked=document.querySelector('input[name="course"]:checked');
+var modeSel=document.getElementById('fMode');
+var hint=document.getElementById('modeHint');
+var group=checked&&(checked.value==='流行 × 聲樂基礎班'||checked.value==='聲戲合一：歌唱 × 表演班');
+if(group){modeSel.value='實體教室';modeSel.disabled=true;hint.textContent='團體班為實體教室上課。';}
+else{modeSel.disabled=false;hint.textContent='可選擇實體教室或線上視訊。';}
+}
+document.querySelectorAll('input[name="course"]').forEach(function(r){r.addEventListener('change',syncMode);});
+syncMode();window.syncMode=syncMode;
 var toast=document.getElementById('toast'); var toastTimer;
 function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove('show')},2600);}
 window.showToast=showToast;
