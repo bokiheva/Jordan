@@ -900,7 +900,16 @@ footer.site p{color:var(--night-soft);font-size:13px;margin:6px 0}
 <div class="field"><label for="fMode">上課方式</label>
 <select id="fMode"><option>實體教室</option><option>線上視訊</option></select><p id="modeHint" style="font-size:13px;color:var(--muted);margin:6px 0 0"></p></div>
 </div>
-<div class="field"><label for="fTime">希望上課時段（可複選描述）</label><input id="fTime" type="text" placeholder="例如：基礎班週六 13:00／週四 13:00／週四 15:00 候補"></div>
+<div class="field">
+<label>希望上課時段（可複選）</label>
+<div class="radio-row" id="timeSlots">
+<label class="radio-pill"><input type="checkbox" name="timeSlot" value="週四基礎班 13:00~14:30"><span>週四基礎班 13:00~14:30</span></label>
+<label class="radio-pill"><input type="checkbox" name="timeSlot" value="週四基礎班 15:00~16:30（候補登記）"><span>週四基礎班 15:00~16:30（候補登記）</span></label>
+<label class="radio-pill"><input type="checkbox" name="timeSlot" value="週六基礎班 13:00~14:30"><span>週六基礎班 13:00~14:30</span></label>
+<label class="radio-pill"><input type="checkbox" name="timeSlot" value="週六進階班 15:00~17:00"><span>週六進階班 15:00~17:00</span></label>
+</div>
+<input id="fTimeOther" type="text" placeholder="其他希望時段（選填，例如：一對一平日晚間）" style="margin-top:10px">
+</div>
 <fieldset class="pay-box">
 <legend>匯款回報</legend>
 <div class="field">
@@ -1081,7 +1090,7 @@ var line=document.getElementById('fLine').value.trim();
 var course=(form.querySelector('input[name="course"]:checked')||{}).value||'';
 var level=document.getElementById('fLevel').value;
 var mode=document.getElementById('fMode').value;
-var time=document.getElementById('fTime').value.trim();
+var timeSlots=Array.prototype.map.call(form.querySelectorAll('input[name="timeSlot"]:checked'),function(el){return el.value;});var timeOther=document.getElementById('fTimeOther').value.trim();if(timeOther)timeSlots.push(timeOther);var time=timeSlots.join('、');
 var goal=document.getElementById('fGoal').value.trim();
 var paid=payStatus()==='已匯款';
 var amount=parseInt(amountInput.value,10);
