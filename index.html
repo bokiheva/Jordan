@@ -460,6 +460,16 @@ footer.site p{color:var(--night-soft);font-size:13px;margin:6px 0}
 .t-logo{height:80px;border-radius:0}
 .f-logo{height:54px;border-radius:0}
 @media(max-width:560px){.logo img{height:42px}.hero-award img{height:36px}.honor img{height:54px}.t-logo{height:68px}.f-logo{height:48px}}
+
+/* 基礎班開班資訊兩欄 2026-12-31 */
+.session-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.session-col{background:rgba(255,253,244,.65);border:1px solid rgba(233,168,58,.4);border-radius:10px;padding:12px 14px}
+.session-title{display:inline-block;font-family:var(--font-head);font-weight:700;font-size:14px;letter-spacing:.08em;color:#8A5A12;background:rgba(233,168,58,.18);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.session-col p{font-size:13.5px;line-height:1.75}
+.session-col strong{color:var(--heading)}
+.session-wait{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(233,168,58,.55)}
+.session-note{margin-top:12px!important;font-size:13.5px;line-height:1.75}
+@media(max-width:560px){.session-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -545,7 +555,12 @@ footer.site p{color:var(--night-soft);font-size:13px;margin:6px 0}
 <article class="class-panel">
 <span class="stage-tag">第一階段</span>
 <h3>流行 × 聲樂基礎班(八週)</h3>
-<div class="suitable"><b>開班資訊</b><p>週六班：2027 年 2 月 13 日起，週六 13:00–14:30，共八堂：2/13、2/20、2/27、3/6、3/13、3/20、3/27，第八堂 4/11（日）13:00–14:30。平日班：2027 年 2 月 18 日起，週四 13:00–14:30，共八堂：2/18、2/25、3/4、3/11、3/18、3/25、4/1、4/8；週四 15:00–16:30 候補登記中，滿 6 人加開。各時段 6 人成班，16 人滿班，課廳演創空間實體上課；基礎班學生請假可至其他基礎班時段補課（每期最多 2 次）。</p></div>
+<div class="suitable"><b>開班資訊</b>
+<div class="session-grid">
+<div class="session-col"><span class="session-title">假日班</span><p><strong>週六 13:00–14:30</strong><br>2027 年 2 月 13 日起，共八堂<br>2/13、2/20、2/27、3/6、3/13、3/20、3/27<br>第八堂 4/11（日）13:00–14:30</p></div>
+<div class="session-col"><span class="session-title">平日班（兩班）</span><p><strong>第一班・週四 13:00–14:30</strong><br>2027 年 2 月 18 日起，共八堂<br>2/18、2/25、3/4、3/11、3/18、3/25、4/1、4/8</p><p class="session-wait"><strong>第二班・週四 15:00–16:30</strong><br>候補登記中，滿 8 人加開</p></div>
+</div>
+<p class="session-note">各班 8 人成班，16 人滿班，課廳演創空間實體上課；基礎班學生請假可至其他基礎班時段補課（每期最多 2 次）。</p></div>
 <p class="part-label">定位</p>
 <p class="class-tagline">把聲樂科班的底子，變成唱流行歌最省力的武器。</p>
 <p class="class-desc">許多人以為「聲樂」離流行歌很遠，其實正統發聲訓練正是保護喉嚨、讓音色飽滿的最佳基礎。這堂課不講艱澀理論，直接把專業發聲拆解成聽得懂、做得到的身體練習，幫你建立穩定且不費力的歌唱習慣。</p>
@@ -720,8 +735,8 @@ footer.site p{color:var(--night-soft);font-size:13px;margin:6px 0}
 <button class="btn btn-primary" type="button" data-pick="一對一課程">選擇一對一課程</button>
 </article>
 <article class="price-card">
-<span class="plan-tag">團體班・6–16 人小班</span>
-<h3>流行 × 聲樂基礎班(八週)</h3><p class="desc">和朋友一起學、互相觀摩，氣氛更輕鬆。6 人成班，16 人滿班。</p>
+<span class="plan-tag">團體班・8–16 人小班</span>
+<h3>流行 × 聲樂基礎班(八週)</h3><p class="desc">和朋友一起學、互相觀摩，氣氛更輕鬆。8 人成班，16 人滿班。</p>
 <div class="price">NT$6,400 <small>/ 人・整期八週・每堂 90 分鐘</small></div>
 <ul class="checks"><li>呼吸與氣息支撐</li><li>放鬆喉部與共鳴定位</li><li>音域拓展與換聲過渡</li><li>流行歌曲實戰套用</li></ul>
 <button class="btn btn-outline" type="button" data-pick="流行 × 聲樂基礎班">選擇基礎班</button>
